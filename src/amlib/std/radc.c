@@ -121,13 +121,13 @@ void sradcf(DERTBL *varp)
   else
   {
 /* Aircraft attitude correction factor */
-    tr  = tanf(roll * DEG_RAD);
-    tp  = tanf(pitch * DEG_RAD);
-    tz  = tanf(solze * DEG_RAD);
+    tr  = tan(roll * DEG_RAD);
+    tp  = tan(pitch * DEG_RAD);
+    tz  = tan(solze * DEG_RAD);
 /*  Transform solar azimuth into aircraft coordinates */
     amt = M_PI - solaz * DEG_RAD - thdg;
     cf1 = sqrt(1.0 + tr*tr + tp*tp);
-    cf2 =  1.0 + tr*tz*sinf(amt) - tp*tz*cosf(amt);
+    cf2 =  1.0 + tr*tz*sin(amt) - tp*tz*cos(amt);
     if (cf2 != 0.0)
       radcf = (NR_TYPE)(cf1/cf2);
     else

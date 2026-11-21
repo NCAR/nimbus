@@ -126,9 +126,9 @@ void initLATC(var_base *varp)
       }
     else
       {
-      float r = (float)(cfg.ProcessingRate() - 1) / (float)cfg.ProcessingRate();
+      NR_TYPE r = (NR_TYPE)(cfg.ProcessingRate() - 1) / (NR_TYPE)cfg.ProcessingRate();
       fctrf[i] = FCTRF + ((1.0 - FCTRF) * r);
-      deltaT[i] = 1.0 / (float)cfg.ProcessingRate();
+      deltaT[i] = 1.0 / (NR_TYPE)cfg.ProcessingRate();
       }
 
     oneMinus_fctrf[i] = 1.0 - fctrf[i];
@@ -258,13 +258,13 @@ void slatc(DERTBL *varp)
       goodGPS = 0;
       }
 
-    if (fabsf(glat) > 90.0 || fabsf(glon) > 180.0)
+    if (fabs(glat) > 90.0 || fabs(glon) > 180.0)
       {
       LogStdMsg("latc: GPS disabled, bad position.");
       goodGPS = 0;
       }
 
-    if (fabsf(roll) > ROLL_MAX)
+    if (fabs(roll) > ROLL_MAX)
       {
       sprintf(buffer, "latc: GPS disabled, ROLL_MAX of %.1f exceeded.", ROLL_MAX);
       LogStdMsg(buffer);
@@ -326,8 +326,8 @@ void slatc(DERTBL *varp)
             }
         }
 
-      sinwt = sinf(omegat);
-      coswt = cosf(omegat);
+      sinwt = sin(omegat);
+      coswt = cos(omegat);
 
       /* Want to avoid sharp transition to fit because that would
        * produce spike affecting power spectra.  Instead, slowly
@@ -379,8 +379,8 @@ void slatc(DERTBL *varp)
 
     if (FeedBack == LOW_RATE_FEEDBACK) /* Only do this in the Low-rate pass */
       {
-      sinwt = sinf(omegat);
-      coswt = cosf(omegat);
+      sinwt = sin(omegat);
+      coswt = cos(omegat);
 
       am[0][0] = UPFCTR * am[0][0] + dvy[FeedBack];
       am[0][1] = UPFCTR * am[0][1] + dvy[FeedBack] * sinwt;
@@ -413,13 +413,13 @@ label546:
   vnsc[FeedBack] = vns + dvy[FeedBack];
   vewc[FeedBack] = vew + dvx[FeedBack];
 
-  if (fabsf(lonc[FeedBack] - alon) > 5 || fabsf(latc[FeedBack] - alat) > 5)
+  if (fabs(lonc[FeedBack] - alon) > 5 || fabs(latc[FeedBack] - alat) > 5)
     {
     lonc[FeedBack] = alon;
     latc[FeedBack] = alat;
     }
 
-  lonc[FeedBack] += vewc[FeedBack] * deltaT[FeedBack] / (CDM * cosf(alat * DEG_RAD));
+  lonc[FeedBack] += vewc[FeedBack] * deltaT[FeedBack] / (CDM * cos(alat * DEG_RAD));
   latc[FeedBack] += vnsc[FeedBack] * deltaT[FeedBack] / CDM;
   lonc[FeedBack] += factorp[FeedBack] * (alon+dlon[FeedBack]-lonc[FeedBack]);
   latc[FeedBack] += factorp[FeedBack] * (alat+dlat[FeedBack]-latc[FeedBack]);

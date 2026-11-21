@@ -27,7 +27,7 @@ static NR_TYPE	ui[MAX_PROBES], vi[MAX_PROBES], ux[MAX_PROBES], vy[MAX_PROBES],
 		wind_flag[MAX_PROBES];
 
 
-static float		boomln[MAX_PROBES];
+static NR_TYPE		boomln[MAX_PROBES];
 static NR_TYPE		pitch0[MAX_PROBES][nFeedBackTypes],
 			thdg0[MAX_PROBES][nFeedBackTypes],
 			DELT[nFeedBackTypes];
@@ -39,7 +39,7 @@ NR_TYPE defaultATTACK(), defaultSSLIP();
 
 /* -------------------------------------------------------------------- */
 bool
-getBoomLengthParameter(var_base* varp, float* boomlength)
+getBoomLengthParameter(var_base* varp, NR_TYPE* boomlength)
 {
   nidas::core::Project* project = nidas::core::Project::getInstance();
 
@@ -80,7 +80,7 @@ void initGust(var_base *varp)
     gustPod = true;
 
   DELT[LOW_RATE_FEEDBACK] = 1.0;
-  DELT[HIGH_RATE_FEEDBACK] = 1.0/(float)cfg.ProcessingRate();
+  DELT[HIGH_RATE_FEEDBACK] = 1.0/(NR_TYPE)cfg.ProcessingRate();
 
   for (int i = 0; i < MAX_PROBES; i++)
   {
@@ -117,7 +117,7 @@ void initGust(var_base *varp)
   bl.push_back(boomln[varp->ProbeCount]);
   varp->addToMetadata("BoomLength", bl);
 
-  // Need to figute out how to add this same thing to all the vars calculated in here
+  // Need to figure out how to add this same thing to all the vars calculated in here
   // UI/VI & WS/WD
   varp->addToMetadata("ancillary_variables", "WINDSFLG");
 }
@@ -226,14 +226,14 @@ void swi(DERTBL *varp)
 
   /* Coordinate transformation
    */
-  cs	= (NR_TYPE)cosf(thdg);
-  ss	= (NR_TYPE)sinf(thdg);
-  ch	= (NR_TYPE)cosf(pitch);
-  sh	= (NR_TYPE)sinf(pitch);
-  cr	= (NR_TYPE)cosf(roll);
-  sr	= (NR_TYPE)sinf(roll);
-  ta	= (NR_TYPE)tanf(attack);
-  tb	= (NR_TYPE)tanf(sslip);
+  cs	= (NR_TYPE)cos(thdg);
+  ss	= (NR_TYPE)sin(thdg);
+  ch	= (NR_TYPE)cos(pitch);
+  sh	= (NR_TYPE)sin(pitch);
+  cr	= (NR_TYPE)cos(roll);
+  sr	= (NR_TYPE)sin(roll);
+  ta	= (NR_TYPE)tan(attack);
+  tb	= (NR_TYPE)tan(sslip);
 
   tas_dab	= -tas * 1.0 / (NR_TYPE)sqrt((double)1.0 + ta*ta + tb*tb);
   e	= -tb * (ss * cr - cs * sh * sr);
@@ -291,8 +291,8 @@ void swi(DERTBL *varp)
 
   if (std::isnan(attack))	// no longer true with const attack above
   {
-    ui[probeCnt] = -tas * sinf((thdg+sslip))+vew;
-    vi[probeCnt] = -tas * cosf((thdg+sslip))+vns;
+    ui[probeCnt] = -tas * sin((thdg+sslip))+vew;
+    vi[probeCnt] = -tas * cos((thdg+sslip))+vns;
   }
   else
 */

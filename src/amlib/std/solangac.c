@@ -67,30 +67,30 @@ static void SolarToAircraftFrame(NR_TYPE solzeDeg, NR_TYPE solazDeg,
 	elev = (90.0 - solzeDeg) * DEG_RAD;
 	azN  = (180.0 - solazDeg) * DEG_RAD;	/* east-of-south -> from-north */
 
-	sunN =  cosf(elev) * cosf(azN);
-	sunE =  cosf(elev) * sinf(azN);
-	sunD = -sinf(elev);
+	sunN =  cos(elev) * cos(azN);
+	sunE =  cos(elev) * sin(azN);
+	sunD = -sin(elev);
 
 	psi   = thdgDeg * DEG_RAD;
 	theta = pitchDeg * DEG_RAD;
 	phi   = rollDeg * DEG_RAD;
 
 	/* Yaw (heading) */
-	n1 =  sunN * cosf(psi) + sunE * sinf(psi);
-	e1 = -sunN * sinf(psi) + sunE * cosf(psi);
+	n1 =  sunN * cos(psi) + sunE * sin(psi);
+	e1 = -sunN * sin(psi) + sunE * cos(psi);
 	d1 =  sunD;
 
 	/* Pitch */
-	n2 = n1 * cosf(theta) - d1 * sinf(theta);
+	n2 = n1 * cos(theta) - d1 * sin(theta);
 	e2 = e1;
-	d2 = n1 * sinf(theta) + d1 * cosf(theta);
+	d2 = n1 * sin(theta) + d1 * cos(theta);
 
 	/* Roll */
 	n3 =  n2;
-	e3 =  e2 * cosf(phi) + d2 * sinf(phi);
-	d3 = -e2 * sinf(phi) + d2 * cosf(phi);
+	e3 =  e2 * cos(phi) + d2 * sin(phi);
+	d3 = -e2 * sin(phi) + d2 * cos(phi);
 
-	*elevACDeg = asinf(-d3) * RAD_DEG;
+	*elevACDeg = asin(-d3) * RAD_DEG;
 	*azACDeg   = atan2f(e3, n3) * RAD_DEG;
 	if (*azACDeg < 0.0)
 		*azACDeg += 360.0;
