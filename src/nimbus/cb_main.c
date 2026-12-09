@@ -894,7 +894,6 @@ void ValidateOutputFile(Widget w, XtPointer client, XtPointer call)
 static void setOutputFileName()
 {
   char	*s;
-  char	*p = cfg.ProcessingRate() == Config::LowRate ? (char *)"%s%s.nc" : (char *)"%s%sh.nc";
 
   if (cfg.ProductionRun())
     s = getenv("PROD_DATA");
@@ -909,6 +908,13 @@ static void setOutputFileName()
 
   if (cfg.ProductionRun())
   {
+    // Fixed file name for ProductionRun - override user specified.
+    char *p = (char *)"%s%s.nc";
+    if (cfg.ProcessingRate() == Config::SampleRate)
+      p = (char *)"%s%ss.nc";
+    if (cfg.ProcessingRate() == Config::HighRate)
+      p = (char *)"%s%sh.nc";
+
     snprintf(buffer, 8192, p, cfg.ProjectNumber().c_str(), cfg.FlightNumber().c_str());
     strcat(OutputFileName, buffer);
   }
