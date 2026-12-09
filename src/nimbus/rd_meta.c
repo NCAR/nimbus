@@ -30,14 +30,14 @@ void processMetadata(int ncid, int varid, char *name, char *value);
 /* -------------------------------------------------------------------- */
 void ReadMetadata(int ncid)
 {
-  char	*meta[512], var[64], attr_name[64], attr_value[256];
+  char	*meta[512], var[64], attr_name[64], attr_value[2048];
   char	alt_name[64];
 
   ReadTextFile(META_DATA, meta);
 
   for (int i = 0; meta[i]; ++i)
   {
-    sscanf(meta[i], "%64s %64s %128[^\n]", var, attr_name, attr_value);
+    sscanf(meta[i], "%63s %63s %2047[^\n]", var, attr_name, attr_value);
 
     strcpy(alt_name, var); strcat(alt_name, "_");
     for (int j = 0; j < raw.size(); ++j)
@@ -66,8 +66,9 @@ void processMetadata(int ncid, int varid, char *attr_name, char *attr_value)
       strcmp(attr_name, "flag_values") == 0 ||
       strcmp(attr_name, "flag_masks") == 0)
   {
-    char temp[128];
-    strcpy(temp, attr_value);
+    char temp[2048];
+    strncpy(temp, attr_value, 2047);
+    temp[2047] = 0;
 
     char *p = strtok(temp, ", \t\n");
     while (p)
