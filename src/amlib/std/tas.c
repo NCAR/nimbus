@@ -39,7 +39,7 @@ void tasFlgInit(var_base *varp)
 
   if (rt == 0)
   {
-    fprintf(stderr, "tas.c::tasFlgInit(), no RT dependency, fatal.\n");
+    fprintf(stderr, "tas.c::tasFlgInit(), no RT dependency for variable %s, fatal.\n", varp->name);
     exit(1);
   }
 
