@@ -79,10 +79,11 @@ void CloseLogFile()
 
   strcpy(buffer, logFileName);
   char tmp[MAXPATHLEN], *p = strrchr(buffer, '.');
+  char *rate = "LRT";
+  if (cfg.ProcessingRate() == Config::HighRate) rate[0] = 'H';
+  if (cfg.ProcessingRate() == Config::SampleRate) rate[0] = 'S';
 
-  snprintf(tmp, MAXPATHLEN, "_%s.%s",
-          cfg.ProcessingRate() == Config::HighRate ? "HRT" : "LRT",
-          cfg.FlightNumber().c_str());
+  snprintf(tmp, MAXPATHLEN, "_%s.%s", rate, cfg.FlightNumber().c_str());
   strcpy(p, tmp);
 
   if (rename(logFileName, buffer) == ERR)
